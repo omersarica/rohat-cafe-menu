@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rohat's Cafe · Menu</title>
+<meta name="claude:search" content="An interactive online drinks menu for a cafe, in gold on black with swinging Edison bulbs. Guests browse hot drinks, Turkish coffee and tea, iced coffee and cold drinks, switch cup sizes, and add drinks with milk and syrup options to a list they show at the counter. Also called a QR menu or digital cafe menu.">
+<meta name="description" content="The menu at Rohat's Cafe. Breakfast, coffee and pastries: espresso classics, Turkish coffee and tea, iced coffee and more.">
+<meta name="theme-color" content="#111010">
+<meta property="og:title" content="Rohat's Cafe · Menu">
+<meta property="og:description" content="Breakfast · Coffee · Pastries">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/icon-512.png">
+<link rel="icon" type="image/svg+xml" href="assets/badge.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Line icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cup" viewBox="0 0 48 48"><path d="M9 20h26v6a11 11 0 0 1-11 11h-4A11 11 0 0 1 9 26z"/><path d="M35 23h2.5a4.5 4.5 0 0 1 0 9H34"/><path d="M6 41h34"/><path d="M18 9c-2 2.5 2 4 0 7M24 7c-2 3 2 5 0 9"/></symbol>
+    <symbol id="i-mug" viewBox="0 0 48 48"><path d="M11 16h23v18a6 6 0 0 1-6 6H17a6 6 0 0 1-6-6z"/><path d="M34 21h3a5 5 0 0 1 0 10h-3"/><path d="M18 6c-2 2.5 2 4 0 6.5M25 5c-2 3 2 4.5 0 7"/></symbol>
+    <symbol id="i-espresso" viewBox="0 0 48 48"><path d="M14 22h18v5a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M32 24h2a3.5 3.5 0 0 1 0 7h-3"/><path d="M10 39h28"/><path d="M22 12c-1.6 2 1.6 3.2 0 5.5"/></symbol>
+    <symbol id="i-teacup" viewBox="0 0 48 48"><path d="M8 21h28c0 8-5 14-14 14S8 29 8 21z"/><path d="M36 23.5h1.5a4 4 0 0 1 0 8H33"/><path d="M5 39h34"/><path d="M22 21v-9M22 12l3 0 0 4-3 0"/></symbol>
+    <symbol id="i-tulip" viewBox="0 0 48 48"><path d="M17 8h14c0 6-4 8-4 13s4 7 4 13c0 3-3 5-7 5s-7-2-7-5c0-6 4-8 4-13s-4-7-4-13z"/><path d="M11 42h26"/><path d="M19.5 26h9"/></symbol>
+    <symbol id="i-cezve" viewBox="0 0 48 48"><path d="M13 18h16l-2 18a4 4 0 0 1-4 3.5h-4A4 4 0 0 1 15 36z"/><path d="M12 18h18"/><path d="M29 22l13-5"/><path d="M19 12c-1.5 2 1.5 3 0 5M24 10c-1.5 2.3 1.5 3.5 0 6"/></symbol>
+    <symbol id="i-iced" viewBox="0 0 48 48"><path d="M13 14h22l-3 27H16z"/><path d="M24 14l4-9h4"/><rect x="18" y="20" width="5" height="5" rx="1"/><rect x="24" y="24" width="5" height="5" rx="1"/><path d="M15 30h18"/></symbol>
+    <symbol id="i-can" viewBox="0 0 48 48"><path d="M16 9h16l1.5 4v24L32 41H16l-1.5-4V13z"/><path d="M15 15h18M15 35h18"/><path d="M21 22l3 6 3-6"/></symbol>
+    <symbol id="i-bottle" viewBox="0 0 48 48"><path d="M21 5h6v5c4 2 6 5 6 9v19a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V19c0-4 2-7 6-9z"/><path d="M15 24h18M15 33h18"/></symbol>
+    <symbol id="i-juice" viewBox="0 0 48 48"><path d="M14 14h20l-2.5 27h-15z"/><circle cx="33" cy="12" r="6"/><path d="M33 6v12M27 12h12"/><path d="M15.5 24h17"/></symbol>
+    <symbol id="i-croissant" viewBox="0 0 48 48"><path d="M6 30c2-8 9-14 18-14s16 6 18 14c-4 2-8 1-10-1-2 3-5 4-8 4s-6-1-8-4c-2 2-6 3-10 1z"/><path d="M17 18l3 13M31 18l-3 13M24 16v16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2z"/><path d="M9 9h6M9 13h6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  </defs>
+</svg>
+
+<!-- Intro: the lights come on -->
+<div class="intro" id="intro" aria-hidden="true">
+  <img class="intro-mark" src="assets/r-mark.svg" alt="">
+</div>
+
+<header class="hero" id="top">
+  <div class="ceiling" aria-hidden="true"><span class="duct"></span></div>
+  <div class="pendants" id="pendants" aria-label="Tap the bulbs" role="group">
+    <div class="bar"></div>
+    <!-- bulbs injected by app.js -->
+  </div>
+
+  <div class="hero-inner">
+    <h1 class="hero-logo">
+      <img class="hero-badge" src="assets/badge.svg" width="150" height="150" alt="">
+      <img class="hero-word" src="assets/wordmark-dark.png" width="806" height="292" alt="Rohat Cafe">
+    </h1>
+    <p class="strap"><span>Breakfast</span><i>·</i><span>Coffee</span><i>·</i><span>Pastries</span></p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#menu">See the menu</a>
+      <button class="btn btn-ghost" type="button" data-open-list>My list</button>
+    </div>
+    <p class="hint">Tap <b>+</b> to build your order, then show it at the counter.</p>
+  </div>
+  <a class="scroll-cue" href="#menu" aria-label="Scroll to menu"><span></span></a>
+</header>
+
+<nav class="chips" id="chips" aria-label="Menu sections">
+  <div class="chips-track" id="chipsTrack"></div>
+</nav>
+
+<main id="menu" class="menu">
+  <!-- sections injected by app.js -->
+</main>
+
+<section class="visit" id="visit">
+  <figure class="visit-photo">
+    <img src="assets/storefront-night.jpg" alt="Rohat's Cafe shopfront lit up at night" loading="lazy" width="1400" height="1050">
+  </figure>
+  <div class="visit-card">
+    <img class="visit-mark" src="assets/badge.svg" alt="" width="64" height="64">
+    <h2>Come in &amp; stay a while</h2>
+    <p class="visit-strap">Breakfast · Coffee · Pastries</p>
+    <ul class="visit-details" id="visitDetails"></ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="fluted" aria-hidden="true"></div>
+  <img src="assets/badge.svg" alt="" width="56" height="56">
+  <p>All prices in euro. Please tell our team about any allergies or dietary needs before you order.</p>
+  <p class="small">© <span id="year">2026</span> Rohat's Cafe</p>
+</footer>
+
+<!-- Floating list button -->
+<button class="fab" id="fab" type="button" data-open-list aria-live="polite">
+  <svg class="ico"><use href="#i-list"/></svg>
+  <span class="fab-count" id="fabCount">0</span>
+  <span class="fab-label">My list</span>
+  <span class="fab-total" id="fabTotal">€0.00</span>
+</button>
+
+<!-- Customise sheet -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <button class="icon-btn sheet-close" type="button" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+  <div class="sheet-head">
+    <svg class="sheet-icon"><use id="sheetIcon" href="#i-cup"/></svg>
+    <div>
+      <h3 id="sheetTitle">Drink</h3>
+      <p id="sheetDesc"></p>
+    </div>
+  </div>
+  <form id="sheetForm" class="sheet-body"></form>
+  <div class="sheet-foot">
+    <div class="qty">
+      <button type="button" class="icon-btn" id="qtyMinus" aria-label="One less"><svg class="ico"><use href="#i-minus"/></svg></button>
+      <output id="qtyOut">1</output>
+      <button type="button" class="icon-btn" id="qtyPlus" aria-label="One more"><svg class="ico"><use href="#i-plus"/></svg></button>
+    </div>
+    <button type="button" class="btn btn-gold btn-wide" id="sheetAdd">Add · <span id="sheetPrice">€0.00</span></button>
+  </div>
+</section>
+
+<!-- My list drawer -->
+<section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <button class="icon-btn sheet-close" type="button" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+  <h3 id="drawerTitle">My list</h3>
+  <p class="drawer-sub">Not an online order. Show this at the counter and we'll make it for you.</p>
+  <ul class="list" id="list"></ul>
+  <div class="list-empty" id="listEmpty">
+    <img src="assets/r-mark.svg" alt="" width="64" height="60">
+    <p>Your list is empty.<br>Tap <b>+</b> next to any drink to add it.</p>
+  </div>
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="total"><span>Total</span><strong id="listTotal">€0.00</strong></div>
+    <div class="drawer-actions">
+      <button type="button" class="btn btn-ghost" id="clearList">Clear</button>
+      <button type="button" class="btn btn-gold btn-wide" id="showCounter">Show at counter</button>
+    </div>
+  </div>
+</section>
+
+<!-- Counter view: big and clear for staff -->
+<section class="counter" id="counter" role="dialog" aria-modal="true" aria-label="Order to show staff" hidden>
+  <img src="assets/r-mark.svg" alt="" class="counter-mark">
+  <h3>My order</h3>
+  <ul id="counterList"></ul>
+  <div class="counter-total"><span>Total</span><strong id="counterTotal">€0.00</strong></div>
+  <button type="button" class="btn btn-ghost" data-close>Done</button>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
