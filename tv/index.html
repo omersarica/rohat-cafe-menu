@@ -23,7 +23,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--ceiling);cursor:none}
 body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
-.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden;
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) rotate(var(--rot,0deg)) scale(var(--s,1));overflow:hidden;
   background:radial-gradient(40% 40% at 50% 10%, rgba(255,200,120,.34), transparent 70%),linear-gradient(180deg,var(--wall) 40%,var(--wall-2))}
 .glow{position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(28% 28% at 50% 50%, rgba(255,205,130,.2), transparent 70%);animation:drift 80s ease-in-out infinite alternate}
 @keyframes drift{0%{transform:translate(-20%,-6%)}50%{transform:translate(10%,10%)}100%{transform:translate(22%,-4%)}}
@@ -252,15 +252,23 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   const item = Object.fromEntries(window.MENU.flatMap(s => s.items).map(i => [i.id, i]));
 
   /* orientation: portrait when the screen is taller than wide (vertical TV), unless ?portrait / ?landscape */
+  /* ?rotate=270 (or 90): the TV hangs upright but the device still sends a landscape picture,
+     so the portrait board is turned in the page to fill the upright screen. */
   const q = location.search;
-  const wantPortrait = () => /portrait/.test(q) ? true : /landscape/.test(q) ? false : innerHeight > innerWidth;
+  const ROT = (q.match(/rotate=(90|270)/) || [])[1] | 0;
+  const wantPortrait = () => ROT || /portrait/.test(q) ? true : /landscape/.test(q) ? false : innerHeight > innerWidth;
   const P = wantPortrait(), W = P ? 1080 : 1920, H = P ? 1920 : 1080;
   $("#stage").classList.toggle("portrait", P);
+  if (ROT) document.documentElement.style.setProperty("--rot", (ROT === 270 ? -90 : 90) + "deg");
   const fit = () => {
     if (wantPortrait() !== P) return location.reload();
-    document.documentElement.style.setProperty("--s", Math.min(innerWidth / W, innerHeight / H));
+    const s = ROT ? Math.min(innerWidth / H, innerHeight / W) : Math.min(innerWidth / W, innerHeight / H);
+    document.documentElement.style.setProperty("--s", s);
   };
   addEventListener("resize", fit); fit();
+  /* one press of OK / click on the page goes full screen (hides the browser bar where allowed) */
+  const full = () => { const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => {}); };
+  addEventListener("click", full); addEventListener("keydown", e => { if (e.key === "Enter") full(); });
 
   /* bulbs + beans */
   $("#bulbs").innerHTML = [[760,26],[850,48],[960,34],[1070,54],[1160,28]].map(([x,l],i) =>
