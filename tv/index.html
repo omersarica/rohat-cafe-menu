@@ -6,6 +6,7 @@
 <title>Rohat's Cafe · TV Menu</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#121110">
+<meta name="color-scheme" content="only light">
 <link rel="icon" type="image/svg+xml" href="../assets/badge.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +16,8 @@
    Fixed stage scaled to any screen: 1080×1920 on a vertical TV, 1920×1080 on a landscape one. Every price stays on screen at all times;
    the motion lives around it: swaying bulbs, a rotating drink spotlight, live clock, ticker,
    drifting coffee beans and a gold shimmer. Prices come from ../menu.js. */
-:root{
-  --wall:#f3e8e2;--wall-2:#ead8cf;--paper:#fffbf6;--ink:#1d1610;--muted:#76655a;--line:rgba(29,22,16,.12);
+:root{color-scheme:only light;
+  --wall:#f3e8e2;--wall-2:#ead8cf;--paper:#fffbf6;--ink:#1d1610;--muted:#5e4f45;--line:rgba(29,22,16,.12);
   --ceiling:#121110;--gold:#d9ae5b;--gold-hi:#f0cd84;--gold-lo:#b48a3e;--gold-text:#8a6223;--amber:#ffc36a;
   --serif:"Cormorant Garamond","Times New Roman",serif;--sans:"Jost",system-ui,sans-serif;
 }
@@ -73,9 +74,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .card::before{content:"";position:absolute;top:0;left:24px;right:24px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .card.grow{flex:1}
 .ch{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:10px;margin-bottom:2px;border-bottom:1.5px solid var(--line)}
-.ch h2{margin:0;font-family:var(--serif);font-weight:700;font-size:44px;line-height:1;
-  background:linear-gradient(100deg,var(--ink) 0 40%,var(--gold-lo) 48%,var(--gold-hi) 50%,var(--gold-lo) 52%,var(--ink) 60%) 0 0/300% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 14s ease-in-out infinite;animation-delay:var(--sd,0s)}
+.ch h2{margin:0;font-family:var(--serif);font-weight:700;font-size:44px;line-height:1;color:var(--ink)}
 @keyframes shimmer{0%,70%{background-position:100% 0}100%{background-position:0 0}}
 .ch .sz{display:flex;font-size:16px;color:var(--muted);text-align:right;line-height:1.15}
 .ch .sz span{width:108px}
@@ -143,7 +142,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 @keyframes spark{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
 
 /* extras */
-.ex{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;margin-top:4px}
+.ex{display:grid;grid-template-columns:1fr;gap:2px 24px;margin-top:4px}
 .ex div{white-space:nowrap;display:flex;justify-content:space-between;align-items:baseline;font-size:22px;padding:7px 0;border-bottom:1px solid rgba(29,22,16,.06)}
 .ex b{font-weight:500;color:var(--gold-text)}
 
@@ -156,6 +155,10 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .track span::after{content:"✦";color:var(--gold);margin-left:56px;font-size:16px;vertical-align:middle}
 .track b{color:var(--gold-hi);font-weight:500}
 @keyframes tick{to{transform:translateX(-50%)}}
+/* ?undark: for TV browsers that force a dark theme on every page (it can't be switched off from the page),
+   turn the darkened picture back to the light board */
+html.undark .stage{filter:invert(1) hue-rotate(180deg)}
+html.undark .stage img{filter:invert(1) hue-rotate(180deg)}
 .offline{position:absolute;z-index:9;right:16px;top:14px;width:10px;height:10px;border-radius:50%;background:#c0392b;opacity:0}
 .offline.on{opacity:.8}
 
@@ -198,9 +201,9 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .portrait .slide p{font-size:24px}
 .portrait .slide .price{font-size:52px;margin-top:4px;line-height:1}
 .portrait .spot .k{font-size:17px;top:18px}
-.portrait .ex{grid-template-columns:1fr 1fr;gap:0 18px}
-.portrait .ex div{font-size:22px;flex-direction:column;align-items:flex-start;gap:0;border:0;padding:2px 0 4px;line-height:1.15}
-.portrait .ex b{font-size:30px;font-weight:600}
+.portrait .ex{grid-template-columns:1fr;gap:0}
+.portrait .ex div{font-size:30px;font-family:var(--serif);font-weight:700;padding:6px 0;line-height:1.1}
+.portrait .ex b{font-family:var(--sans);font-size:32px;font-weight:600}
 .portrait .foot{font-size:28px}
 .portrait .foot .tag{padding-left:56px}
 </style>
@@ -263,6 +266,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   /* ?rotate=270 (or 90): the TV hangs upright but the device still sends a landscape picture,
      so the portrait board is turned in the page to fill the upright screen. */
   const q = location.search;
+  if (/undark/.test(q)) document.documentElement.classList.add("undark");
   const ROT = (q.match(/rotate=(90|270)/) || [])[1] | 0;
   const wantPortrait = () => ROT || /portrait/.test(q) ? true : /landscape/.test(q) ? false : innerHeight > innerWidth;
   const P = wantPortrait(), W = P ? 1080 : 1920, H = P ? 1920 : 1080;
@@ -297,7 +301,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   $("#cold").innerHTML = list(M.cold);
   const X = window.EXTRAS;
   $("#extras").innerHTML = `<div class="ch"><h2>Extras</h2></div><div class="ex">
-    <div><span>${esc(X.large.label)}</span><b>+${eur(X.large.price)}</b></div><div><span>Oat milk</span><b>+${eur(X.milks[1].price)}</b></div>
+    <div><span>Oat milk</span><b>+${eur(X.milks[1].price)}</b></div>
     <div><span>Almond / soya</span><b>+${eur(X.milks[2].price)}</b></div><div><span>${esc(X.syrup.label)}</span><b>+${eur(X.syrup.price)}</b></div></div>`;
 
   /* row highlight walks through the board */
