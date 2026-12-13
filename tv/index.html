@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Rohat's Cafe · in-store TV menu (43" landscape, always on)
-   Fixed 1920×1080 stage, scaled to any screen. Every price stays on screen at all times;
+/* Rohat's Cafe · in-store TV menu (43", always on)
+   Fixed stage scaled to any screen: 1080×1920 on a vertical TV, 1920×1080 on a landscape one. Every price stays on screen at all times;
    the motion lives around it: swaying bulbs, a rotating drink spotlight, live clock, ticker,
    drifting coffee beans and a gold shimmer. Prices come from ../menu.js. */
 :root{
@@ -33,7 +33,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .bean{position:absolute;bottom:-60px;width:var(--w);height:calc(var(--w) * 1.35);border-radius:50%;background:#6c4730;opacity:.13;
   animation:float var(--t) linear infinite;animation-delay:var(--dl)}
 .bean::after{content:"";position:absolute;left:46%;top:12%;bottom:12%;width:8%;border-radius:50%;background:#2b1a10;transform:rotate(8deg)}
-@keyframes float{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--x),-1240px) rotate(var(--r))}}
+@keyframes float{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--x),var(--rise,-1240px)) rotate(var(--r))}}
 
 /* ceiling + bulbs */
 .ceiling{position:absolute;top:0;left:0;right:0;height:58px;background:linear-gradient(180deg,#0b0a09,#1d1b19);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);z-index:2}
@@ -102,6 +102,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 .spot .k{position:absolute;top:24px;left:30px;margin:0;font-size:16px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-hi);z-index:2}
 .slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:54px 30px 40px;opacity:0;transition:opacity 1s}
 .slide.on{opacity:1}
+.slide .txt{text-align:center}
 .art{position:relative;width:300px;height:300px;flex:none;transform:scale(.8);margin:-24px 0 -30px}
 .art .ring{position:absolute;inset:-14px;width:328px;height:328px;animation:spin 40s linear infinite}
 .art .ring text{font:500 13px var(--sans);letter-spacing:.42em;fill:rgba(240,205,132,.75);text-transform:uppercase}
@@ -157,6 +158,43 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
 @keyframes tick{to{transform:translateX(-50%)}}
 .offline{position:absolute;z-index:9;right:16px;top:14px;width:10px;height:10px;border-radius:50%;background:#c0392b;opacity:0}
 .offline.on{opacity:.8}
+
+/* ===== Portrait (vertical TV, 1080×1920 stage) — chosen automatically when the screen is taller than wide,
+   or forced with ?portrait / ?landscape ===== */
+.stage.portrait{width:1080px;height:1920px}
+.portrait .bar{left:270px}
+.portrait .head{top:92px;left:56px;right:56px;height:250px;align-items:flex-start}
+.portrait .badge{width:108px;height:108px}
+.portrait .word{width:210px}
+.portrait .right{display:block}
+.portrait .greet{position:absolute;left:0;right:0;top:158px;text-align:center}
+.portrait .greet p{font-size:50px}
+.portrait .greet div{justify-content:center}
+.portrait .qr img{width:112px;height:112px}
+.portrait .cols{top:368px;left:56px;right:56px;bottom:96px;display:grid;grid-template-columns:1fr 1fr;
+  grid-template-areas:"spot spot" "hot hot" "single iced" "single cold" "extras extras";
+  grid-template-rows:396px auto auto auto auto;gap:20px 24px;align-content:start}
+.portrait .col{display:contents}
+.portrait #spot{grid-area:spot}.portrait #hot{grid-area:hot}.portrait #single{grid-area:single}
+.portrait #iced{grid-area:iced}.portrait #cold{grid-area:cold}.portrait #extras{grid-area:extras}
+.portrait .card{padding:16px 28px 6px;overflow:visible}
+.portrait #single .rows{display:flex;flex-direction:column;justify-content:space-around;height:calc(100% - 64px)}
+.portrait .ch h2{font-size:42px}
+.portrait .rows li{padding:5px 0}
+.portrait .rows .n{font-size:32px}
+.portrait .rows .p{font-size:29px;width:100px}
+.portrait .ch .sz span{width:100px}
+.portrait .slide{flex-direction:row;justify-content:center;gap:34px;padding:58px 54px 30px;text-align:left}
+.portrait .art{transform:scale(.88);margin:0}
+.portrait .slide .txt{flex:1;max-width:480px;text-align:left}
+.portrait .slide h3,.portrait .slide p{text-align:left}
+.portrait .slide h3{font-size:62px}
+.portrait .slide p{font-size:22px}
+.portrait .slide .price{font-size:46px}
+.portrait .ex{grid-template-columns:repeat(4,1fr);gap:0 26px}
+.portrait .ex div{font-size:21px;flex-direction:column;align-items:flex-start;gap:2px;border:0;padding:6px 0 10px}
+.portrait .ex b{font-size:24px}
+.portrait .foot .tag{padding-left:56px}
 </style>
 </head>
 <body>
@@ -213,15 +251,23 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
   const M = Object.fromEntries(window.MENU.map(s => [s.id, s]));
   const item = Object.fromEntries(window.MENU.flatMap(s => s.items).map(i => [i.id, i]));
 
-  const fit = () => document.documentElement.style.setProperty("--s", Math.min(innerWidth / 1920, innerHeight / 1080));
+  /* orientation: portrait when the screen is taller than wide (vertical TV), unless ?portrait / ?landscape */
+  const q = location.search;
+  const wantPortrait = () => /portrait/.test(q) ? true : /landscape/.test(q) ? false : innerHeight > innerWidth;
+  const P = wantPortrait(), W = P ? 1080 : 1920, H = P ? 1920 : 1080;
+  $("#stage").classList.toggle("portrait", P);
+  const fit = () => {
+    if (wantPortrait() !== P) return location.reload();
+    document.documentElement.style.setProperty("--s", Math.min(innerWidth / W, innerHeight / H));
+  };
   addEventListener("resize", fit); fit();
 
   /* bulbs + beans */
   $("#bulbs").innerHTML = [[760,26],[850,48],[960,34],[1070,54],[1160,28]].map(([x,l],i) =>
-    `<span class="bulb" style="left:${x}px;--len:${l}px;--d:${5+i*.7}s;--dl:${-i*1.5}s"><i></i><b></b><u></u></span>`).join("");
+    `<span class="bulb" style="left:${P ? 540 + (x - 960) * .62 : x}px;--len:${l}px;--d:${5+i*.7}s;--dl:${-i*1.5}s"><i></i><b></b><u></u></span>`).join("");
   $("#beans").innerHTML = Array.from({ length: 14 }, (_, i) => {
-    const w = 14 + (i * 7) % 16, x = (i * 137) % 1920, t = 38 + (i * 11) % 30;
-    return `<span class="bean" style="left:${x}px;--w:${w}px;--t:${t}s;--dl:${-((i * 5.3) % t)}s;--x:${(i % 2 ? 1 : -1) * (60 + i * 9)}px;--r:${(i % 2 ? 1 : -1) * 260}deg"></span>`;
+    const w = 14 + (i * 7) % 16, x = (i * 137) % W, t = 38 + (i * 11) % 30;
+    return `<span class="bean" style="left:${x}px;--w:${w}px;--t:${t}s;--dl:${-((i * 5.3) % t)}s;--x:${(i % 2 ? 1 : -1) * (60 + i * 9)}px;--r:${(i % 2 ? 1 : -1) * 260}deg;--rise:${-(H + 160)}px"></span>`;
   }).join("");
 
   /* lists */
@@ -262,7 +308,7 @@ body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased
     const el = document.createElement("div");
     el.className = "slide";
     el.innerHTML = `<div class="art">${ring}<div class="disc"></div><svg class="pic" viewBox="0 0 300 300">${A[s.art].replace("%STEAM%", A.steam)}</svg></div>
-      <h3>${esc(s.title || it.name)}</h3><p>${esc(s.line)}</p><div class="price">${price}</div>`;
+      <div class="txt"><h3>${esc(s.title || it.name)}</h3><p>${esc(s.line)}</p><div class="price">${price}</div></div>`;
     spot.insertBefore(el, $("#spotDots"));
   });
   const DUR = 9000;
