@@ -1,14 +1,8 @@
-# Rohat's Cafe · Online menu
+# Moved
 
-Interactive QR menu for Rohat's Cafe. Plain HTML, CSS and JavaScript, hosted on GitHub Pages.
+Rohat's Cafe menu now lives in Rohat's own repository: https://github.com/rohatscafe-a11y/rohat-cafe-menu
+and is served at https://rohatscafe.ie/ (TV board: https://rohatscafe.ie/tv/).
 
-## Change prices or items
-Edit `menu.js` only. Each drink has a name, price(s) and a short description.
-Cafe details (address, hours, phone, Instagram) are at the top of `menu.js`: fill them in and they appear on the page.
-
-## Files
-- `index.html` page structure
-- `styles.css` look and feel
-- `app.js` interactions (size switch, My list, counter view)
-- `menu.js` menu content
-- `assets/` logo, icons, shopfront photo
+This repository only keeps https://omersarica.github.io/rohat-cafe-menu/ (used by the first printed QR codes)
+redirecting to the new site, including the TV path and any ?query. Do not delete it while those QR codes are in use.
+Full history is kept here and in the new repository.
